@@ -1,0 +1,3284 @@
+<!-- Maaya Kam v1.0.0 -->
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1320" id="metaThemeColor" />
+  <title>معايا كام؟ — Maaya Kam</title>
+  <meta name="description" content="تطبيق شخصي خفيف لحساب المتبقي من الميزانية والمصروفات اليومية دون إنترنت — MiniDev" />
+  <meta property="og:title" content="معايا كام؟ — Maaya Kam" />
+  <meta property="og:description" content="إجابة فورية لسؤال كل يوم: معايا كام؟ إدارة مصروفك وراتبك بجيوب ذكية دون إنترنت." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1320'/%3E%3Cpath d='M18 24h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z' fill='none' stroke='%2338bdf8' stroke-width='3.5'/%3E%3Ccircle cx='40' cy='36' r='3.5' fill='%2338bdf8'/%3E%3Cpath d='M22 24v-4a4 4 0 0 1 4-4h16' fill='none' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root,
+    [data-theme="navy"] {
+      --bg: #0b1320;
+      --surface: #131e30;
+      --surface-subtle: #0f1828;
+      --border: #1f304a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-fg: #082f49;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --backdrop: rgba(4, 9, 18, 0.72);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --dev-aura: drop-shadow(0 0 8px rgba(56, 189, 248, 0.42));
+      color-scheme: dark;
+    }
+
+    [data-theme="soft"] {
+      --bg: #fdf6f8;
+      --surface: #ffffff;
+      --surface-subtle: #faf0f3;
+      --border: #f0d3dd;
+      --text: #381825;
+      --text-muted: #694151;
+      --accent: #d63d78;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(214, 61, 120, 0.11);
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #be123c;
+      --backdrop: rgba(56, 24, 37, 0.36);
+      --shadow-sm: 0 1px 3px rgba(105, 65, 81, 0.08);
+      --shadow-lg: 0 16px 36px rgba(105, 65, 81, 0.18);
+      --dev-aura: drop-shadow(0 2px 6px rgba(214, 61, 120, 0.28));
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #121212;
+      --surface-subtle: #181818;
+      --border: #262626;
+      --text: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --accent: #60a5fa;
+      --accent-fg: #081c36;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --backdrop: rgba(0, 0, 0, 0.78);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+      --dev-aura: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+      color-scheme: dark;
+    }
+
+    [data-theme="snow"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --accent: #0284c7;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #dc2626;
+      --backdrop: rgba(15, 23, 42, 0.42);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+      --dev-aura: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
+      color-scheme: light;
+    }
+
+    html.theme-switching,
+    html.theme-switching * {
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, fill 140ms ease, stroke 140ms ease !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 32px;
+      }
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      min-width: 0;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.78;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .user-text {
+      unicode-bidi: plaintext;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .version-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary {
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      padding: 0 20px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      padding: 0 12px;
+      color: var(--text-muted);
+      background-color: transparent;
+    }
+
+    .btn-danger-outline {
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background-color: transparent;
+    }
+
+    .btn-danger-outline.is-confirming,
+    .icon-action.is-confirming {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .desktop-only {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-only {
+        display: inline-flex;
+      }
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    @media (hover: hover) {
+      .btn-icon:hover,
+      .btn-secondary:hover,
+      .bucket-card:hover {
+        border-color: var(--accent);
+      }
+      .btn-primary:hover {
+        opacity: 0.92;
+      }
+      .btn-ghost:hover {
+        color: var(--text);
+        background-color: var(--surface-subtle);
+      }
+      .btn-danger-outline:hover:not(.is-confirming) {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+    }
+
+    /* Onboarding Screen (2-Step Calm Setup) */
+    .onboarding-wrap {
+      max-width: 520px;
+      margin: 32px auto 0;
+      padding: 0 16px;
+    }
+
+    .onboarding-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-indicator {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .onboard-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .onboard-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .onboard-summary-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .onboard-amount-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .onboard-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .onboard-actions button {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        padding: 28px 24px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 24px;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    /* Hero Balance Card */
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-kicker {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-amount-wrap {
+      margin: 6px 0 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-amount {
+      font-size: clamp(2.25rem, 5vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-currency {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hero-amount.is-ok { color: var(--text); }
+    .hero-amount.is-warn { color: var(--warn); }
+    .hero-amount.is-danger { color: var(--danger); }
+
+    .hero-explain {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--accent);
+      transition: width 220ms ease, background-color 180ms ease;
+    }
+
+    .progress-fill.is-ok { background-color: var(--ok); }
+    .progress-fill.is-warn { background-color: var(--warn); }
+    .progress-fill.is-danger { background-color: var(--danger); }
+
+    .hero-stats-line {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-text {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .status-text.is-ok { color: var(--ok); }
+    .status-text.is-warn { color: var(--warn); }
+    .status-text.is-danger { color: var(--danger); }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Optional Buckets Prompt vs Grid */
+    .buckets-prompt-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .buckets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .bucket-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bucket-card.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bucket-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bucket-emoji {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .bucket-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bucket-rem-line {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .bucket-sub-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .bucket-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-action {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    @media (max-width: 959px) {
+      .icon-action {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 9px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Filter Banner above Expense List */
+    .filter-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    /* Expense List */
+    .expense-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .expense-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .expense-row:last-child {
+      border-bottom: 0;
+    }
+
+    .expense-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .expense-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .expense-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .expense-note {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .expense-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .expense-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .expense-amount {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-inline-end: 4px;
+    }
+
+    .empty-state {
+      padding: 26px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .empty-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 34ch;
+    }
+
+    /* Mobile Thumb FAB */
+    .fab-wrap {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      inset-inline-end: 16px;
+      z-index: 35;
+    }
+
+    .fab-btn {
+      min-width: 56px;
+      height: 54px;
+      padding: 0 20px;
+      border-radius: 16px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Form Controls Inside Modals */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .amount-input {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      border-radius: 10px;
+    }
+
+    /* Backdrops, Side Drawer & Modals */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--backdrop);
+      display: none;
+    }
+
+    .drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(370px, 92vw);
+      background-color: var(--surface);
+      border-inline-start: 1px solid var(--border);
+      z-index: 61;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      gap: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dev-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .dev-avatar {
+      font-size: 1.65rem;
+      line-height: 1;
+      filter: var(--dev-aura);
+      flex-shrink: 0;
+    }
+
+    .dev-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .dev-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dev-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-label {
+      font-size: 0.8125rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .theme-btn {
+      justify-content: flex-start;
+      padding: 10px 12px;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.875rem;
+      border-radius: 12px;
+    }
+
+    .theme-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .theme-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .drawer-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-btn-stack button {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .privacy-note {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-card {
+      width: min(460px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (max-width: 639px) {
+      .overlay-backdrop.is-sheet {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .overlay-backdrop.is-sheet .modal-card {
+        width: 100%;
+        border-radius: 22px 22px 0 0;
+        padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        border-bottom: 0;
+      }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--border);
+      margin: 0 auto 4px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Pill Toast with Inline Undo */
+    .toast-host {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: min(92vw, 440px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: var(--text);
+      color: var(--bg);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .toast-undo {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-sign {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-avatar {
+      filter: var(--dev-aura);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-title" id="brandTitle">معايا كام؟</span>
+        <span class="version-text ltr-inline">v1.0.0</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary desktop-only" id="topQuickAddBtn" style="display:none;"></button>
+        <button type="button" class="btn-icon" id="openDrawerBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2-Step Onboarding View -->
+  <section class="onboarding-wrap" id="onboardingView" style="display:none;" aria-labelledby="onboardTitle">
+    <div class="onboarding-card">
+      <span class="step-indicator" id="onboardStepLabel"></span>
+
+      <!-- Step 1 -->
+      <form id="onboardStep1Form" class="form-grid" novalidate>
+        <h1 class="onboard-title" id="onboardTitle"></h1>
+        <p class="onboard-desc" id="onboardDesc"></p>
+
+        <div class="field-group">
+          <label class="field-label" for="onboardAmountInput" id="onboardAmountLabel"></label>
+          <input id="onboardAmountInput" type="text" inputmode="decimal" class="amount-input" placeholder="3000" autocomplete="off" />
+        </div>
+
+        <div class="split-row">
+          <div class="field-group">
+            <label class="field-label" for="onboardPeriodSelect" id="onboardPeriodLabel"></label>
+            <select id="onboardPeriodSelect">
+              <option value="monthly" id="onboardOptMonthly"></option>
+              <option value="weekly" id="onboardOptWeekly"></option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="onboardCurrencySelect" id="onboardCurrencyLabel"></label>
+            <select id="onboardCurrencySelect">
+              <option value="EGP">EGP — ج.م</option>
+              <option value="SAR">SAR — ر.س</option>
+              <option value="AED">AED — د.إ</option>
+              <option value="USD">USD — $</option>
+              <option value="EUR">EUR — €</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="onboard-actions">
+          <button type="submit" class="btn-primary" id="onboardNextBtn"></button>
+          <button type="button" class="btn-ghost" id="onboardImportBtn"></button>
+        </div>
+      </form>
+
+      <!-- Step 2 -->
+      <div id="onboardStep2Box" class="form-grid" style="display:none;">
+        <h1 class="onboard-title" id="onboard2Title"></h1>
+        <div class="onboard-summary-box">
+          <span class="onboard-amount-big tabular" id="onboardSummaryAmt"></span>
+          <span class="section-sub" id="onboardSummaryPeriod"></span>
+        </div>
+        <p class="onboard-desc" id="onboard2Desc"></p>
+        <div class="onboard-actions">
+          <button type="button" class="btn-primary" id="onboardStartSimpleBtn"></button>
+          <button type="button" class="btn-secondary" id="onboardStartBucketsBtn"></button>
+          <button type="button" class="btn-ghost" id="onboardBackStep1Btn"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Main Workspace -->
+  <main class="workspace" id="mainWorkspace" style="display:none;">
+    <!-- Primary Column: Hero + Optional Buckets -->
+    <div class="col-stack">
+      <section class="surface-card" aria-labelledby="heroKicker">
+        <div class="hero-top">
+          <span class="hero-kicker" id="heroKicker"></span>
+          <span class="status-text" id="heroStatus"></span>
+        </div>
+
+        <div class="hero-amount-wrap">
+          <span class="hero-amount tabular" id="heroBalance">0</span>
+          <span class="hero-currency" id="heroCurrency"></span>
+        </div>
+        <p class="hero-explain" id="heroExplain"></p>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="heroProgress" style="width: 0%;"></div>
+        </div>
+
+        <div class="hero-stats-line">
+          <div class="stat-item">
+            <span class="stat-label" id="statSpentLabel"></span>
+            <span class="stat-val tabular" id="statSpentVal">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label" id="statDailyLabel"></span>
+            <span class="stat-val tabular" id="statDailyVal">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label" id="statDaysLabel"></span>
+            <span class="stat-val" id="statDaysVal"></span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary desktop-only" id="heroQuickAddBtn"></button>
+          <button type="button" class="btn-secondary" id="heroSetupBtn"></button>
+        </div>
+      </section>
+
+      <!-- Optional Buckets Section -->
+      <section id="bucketsSection" aria-labelledby="bucketsTitle">
+        <div class="buckets-prompt-card" id="bucketsEmptyPrompt" style="display:none;">
+          <div class="section-title-wrap">
+            <h2 class="section-title" id="bucketsPromptTitle"></h2>
+            <span class="section-sub" id="bucketsPromptDesc"></span>
+          </div>
+          <button type="button" class="btn-secondary" id="enableBucketsBtn"></button>
+        </div>
+
+        <div id="bucketsActiveWrap" style="display:none;">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <h2 class="section-title" id="bucketsTitle"></h2>
+              <span class="section-sub" id="bucketsSub"></span>
+            </div>
+            <button type="button" class="btn-secondary" id="addBucketBtn"></button>
+          </div>
+          <div class="buckets-grid" id="bucketsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Secondary Column: Expense History (Progressive Disclosure) -->
+    <div class="col-stack">
+      <section class="surface-card" aria-labelledby="historyTitle">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <h2 class="section-title" id="historyTitle"></h2>
+            <span class="section-sub" id="historySub"></span>
+          </div>
+        </div>
+
+        <div class="filter-notice" id="bucketFilterNotice" style="display:none;">
+          <span id="bucketFilterNoticeText"></span>
+          <button type="button" class="btn-ghost" id="clearBucketFilterBtn" style="min-height:36px;"></button>
+        </div>
+
+        <div class="expense-toolbar" id="expenseToolbar" style="display:none;">
+          <input type="search" id="searchInput" dir="auto" autocomplete="off" />
+        </div>
+
+        <div class="expense-list" id="expenseList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-sign">
+    <span id="footerPrivacyShort"></span>
+    <span aria-hidden="true">·</span>
+    <span>MiniDev</span>
+    <span class="footer-avatar" aria-hidden="true">🧑🏻‍💻</span>
+    <span class="ltr-inline">v1.0.0</span>
+  </footer>
+
+  <!-- Mobile Thumb-Zone Floating Action Button -->
+  <div class="fab-wrap mobile-only" id="mobileFabWrap" style="display:none;">
+    <button type="button" class="fab-btn" id="mobileFabBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span id="mobileFabLabel"></span>
+    </button>
+  </div>
+
+  <!-- Unified Side Drawer (MiniDev DNA) -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerBrandTitle">
+      <div class="drawer-header">
+        <div class="section-title-wrap">
+          <strong class="brand-title" id="drawerBrandTitle"></strong>
+          <span class="section-sub" id="drawerSlogan"></span>
+        </div>
+        <button type="button" class="btn-icon" id="closeDrawerBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="dev-card">
+        <span class="dev-avatar" aria-hidden="true">🧑🏻‍💻</span>
+        <div class="dev-info">
+          <div class="dev-name">
+            <span>MiniDev</span>
+            <span class="version-text ltr-inline">v1.0.0</span>
+          </div>
+          <span class="dev-sub" id="devRoleText">Minimalist Developer</span>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label" id="themesLabel"></span>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label" id="langLabel"></span>
+        <div class="segmented" style="display:grid;grid-template-columns:1fr 1fr;">
+          <button type="button" class="seg-btn" id="langArBtn" data-lang="ar">العربية</button>
+          <button type="button" class="seg-btn" id="langEnBtn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label" id="toolsLabel"></span>
+        <div class="drawer-btn-stack">
+          <button type="button" class="btn-secondary" id="drawerSetupBtn">
+            <span id="drawerSetupText"></span>
+            <span aria-hidden="true">⚙️</span>
+          </button>
+          <button type="button" class="btn-secondary" id="drawerWizardBtn">
+            <span id="drawerWizardText"></span>
+            <span aria-hidden="true">🧭</span>
+          </button>
+          <button type="button" class="btn-secondary" id="installPwaBtn">
+            <span id="installPwaText"></span>
+            <span aria-hidden="true">📲</span>
+          </button>
+          <button type="button" class="btn-secondary" id="shareAppBtn">
+            <span id="shareAppText"></span>
+            <span aria-hidden="true">🔗</span>
+          </button>
+          <button type="button" class="btn-secondary" id="exportJsonBtn">
+            <span id="exportJsonText"></span>
+            <span class="ltr-inline" style="font-size:0.78rem;color:var(--text-muted);">.json</span>
+          </button>
+          <button type="button" class="btn-secondary" id="importJsonBtn">
+            <span id="importJsonText"></span>
+            <span class="ltr-inline" style="font-size:0.78rem;color:var(--text-muted);">.json</span>
+          </button>
+          <button type="button" class="btn-danger-outline" id="clearAllDataBtn">
+            <span id="clearAllDataText"></span>
+          </button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+      </div>
+
+      <div class="privacy-note" id="privacyNoteBox"></div>
+    </aside>
+  </div>
+
+  <!-- Quick Add / Edit Expense Sheet Modal -->
+  <div class="overlay-backdrop is-sheet" id="expenseModalBackdrop">
+    <div class="modal-card" id="expenseModalCard" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+      <div class="sheet-handle mobile-only"></div>
+      <div class="modal-head">
+        <h3 class="modal-title" id="expenseModalTitle"></h3>
+        <button type="button" class="btn-icon" id="closeExpenseModalBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="sheetExpenseForm" class="form-grid" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="sheetAmount" id="sheetAmountLabel"></label>
+          <input id="sheetAmount" type="text" inputmode="decimal" class="amount-input" placeholder="0" autocomplete="off" />
+        </div>
+        <div class="quick-chips" id="sheetQuickChips"></div>
+        <div class="field-group" id="sheetBucketGroup" style="display:none;">
+          <label class="field-label" for="sheetBucket" id="sheetBucketLabel"></label>
+          <select id="sheetBucket"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sheetNote" id="sheetNoteLabel"></label>
+          <input id="sheetNote" type="text" dir="auto" autocomplete="off" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancelExpenseModalBtn"></button>
+          <button type="submit" class="btn-primary" id="saveExpenseModalBtn"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Budget & Period Setup Modal -->
+  <div class="overlay-backdrop" id="budgetModalBackdrop">
+    <div class="modal-card" id="budgetModalCard" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="budgetModalTitle"></h3>
+        <button type="button" class="btn-icon" id="closeBudgetModalBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="budgetForm" class="form-grid" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="budgetTotalInput" id="budgetTotalLabel"></label>
+          <input id="budgetTotalInput" type="text" inputmode="decimal" class="amount-input" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="budgetPeriodSelect" id="budgetPeriodLabel"></label>
+          <select id="budgetPeriodSelect">
+            <option value="monthly" id="optMonthly"></option>
+            <option value="weekly" id="optWeekly"></option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="budgetCurrencySelect" id="budgetCurrencyLabel"></label>
+          <select id="budgetCurrencySelect">
+            <option value="EGP">EGP — ج.م</option>
+            <option value="SAR">SAR — ر.س</option>
+            <option value="AED">AED — د.إ</option>
+            <option value="USD">USD — $</option>
+            <option value="EUR">EUR — €</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="budgetStartInput" id="budgetStartLabel"></label>
+          <input id="budgetStartInput" type="date" dir="ltr" />
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+          <button type="button" class="btn-danger-outline" id="newCycleBtn"></button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-ghost" id="cancelBudgetModalBtn"></button>
+            <button type="submit" class="btn-primary" id="saveBudgetBtn"></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Bucket Modal -->
+  <div class="overlay-backdrop" id="bucketModalBackdrop">
+    <div class="modal-card" id="bucketModalCard" role="dialog" aria-modal="true" aria-labelledby="bucketModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="bucketModalTitle"></h3>
+        <button type="button" class="btn-icon" id="closeBucketModalBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bucketForm" class="form-grid" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="bucketEmojiInput" id="bucketEmojiLabel"></label>
+          <input id="bucketEmojiInput" type="text" maxlength="4" placeholder="🍽️" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bucketNameInput" id="bucketNameLabel"></label>
+          <input id="bucketNameInput" type="text" dir="auto" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bucketAllocInput" id="bucketAllocLabel"></label>
+          <input id="bucketAllocInput" type="text" inputmode="decimal" class="amount-input" placeholder="0" autocomplete="off" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancelBucketModalBtn"></button>
+          <button type="submit" class="btn-primary" id="saveBucketBtn"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Install / Offline Guide Modal -->
+  <div class="overlay-backdrop" id="installModalBackdrop">
+    <div class="modal-card" id="installModalCard" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="installModalTitle"></h3>
+        <button type="button" class="btn-icon" id="closeInstallModalBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="section-sub" id="installModalDesc" style="margin:0;"></p>
+      <ol class="steps-list" id="installStepsList"></ol>
+      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="downloadOfflineHtmlBtn"></button>
+        <button type="button" class="btn-primary" id="closeInstallDoneBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var APP_VERSION = 'v1.0.0';
+      var KEYS = {
+        budget: 'maayakom_budget',
+        buckets: 'maayakom_buckets',
+        expenses: 'maayakom_expenses',
+        theme: 'maayakom_theme',
+        lang: 'maayakom_lang'
+      };
+
+      var THEMES = {
+        navy: { id: 'navy', metaColor: '#0b1320', swatch: '#0b1320', labelAr: 'كحلي غامق', labelEn: 'Navy Dark' },
+        soft: { id: 'soft', metaColor: '#fdf6f8', swatch: '#d63d78', labelAr: 'ناعم 🎀', labelEn: 'Soft 🎀' },
+        dark: { id: 'dark', metaColor: '#000000', swatch: '#121212', labelAr: 'وضع مظلم', labelEn: 'Pure Dark' },
+        snow: { id: 'snow', metaColor: '#f8fafc', swatch: '#ffffff', labelAr: 'ثلجي', labelEn: 'Snow Light' }
+      };
+
+      var CURRENCIES = {
+        EGP: { ar: 'ج.م', en: 'EGP' },
+        SAR: { ar: 'ر.س', en: 'SAR' },
+        AED: { ar: 'د.إ', en: 'AED' },
+        USD: { ar: '$', en: 'USD' },
+        EUR: { ar: '€', en: 'EUR' }
+      };
+
+      var DICT = {
+        ar: {
+          appName: 'معايا كام؟',
+          drawerSlogan: 'سؤال كل يوم: معايا كام...؟',
+          devRole: 'مطور تبسيطي · Minimalist Developer',
+
+          /* Onboarding */
+          step1Label: 'الخطوة 1 من 2',
+          step2Label: 'الخطوة 2 من 2',
+          onboardTitle: 'معاك كام دلوقتي؟',
+          onboardDesc: 'اكتب مبلغ مصروفك الأسبوعي أو راتبك الشهري عشان نحسب لك المتبقي بأمان.',
+          onboardAmountLabel: 'المبلغ الكلي للفترة',
+          onboardPeriodLabel: 'المدة',
+          onboardCurrencyLabel: 'العملة',
+          onboardNext: 'التالي',
+          onboardImport: 'أو استيراد نسخة احتياطية (.json)',
+          onboard2Title: 'تحب تقسّم المبلغ ولا تبدأ علطول؟',
+          onboard2Desc: 'تقدر تصرف من المبلغ كله مباشرة ببساطة، أو تقسّمه لجيوب (أكل، مواصلات، التزامات) لمتابعة كل بند لوحده.',
+          onboardStartSimple: 'ابدأ التتبع فوراً',
+          onboardStartBuckets: 'تقسيم المبلغ لجيوب جاهزة',
+          onboardBack: 'تعديل المبلغ',
+
+          /* Hero */
+          heroKicker: 'معايا كام دلوقتي؟',
+          heroExplain: function (totalStr, cur, periodLabel) {
+            return 'متبقي معاك من أصل ' + totalStr + ' ' + cur + ' (' + periodLabel + ')';
+          },
+          periodMonthly: 'دورة شهرية',
+          periodWeekly: 'دورة أسبوعية',
+          daysLeft: function (n) { return n + ' يوم'; },
+          spentLabel: 'صرفت',
+          dailyLabel: 'معدل اليوم الآمن',
+          daysLabel: 'باقي في الدورة',
+          safeStatus: 'في الأمان',
+          warnStatus: 'قريب من الحد',
+          overStatus: 'تجاوزت المبلغ',
+          quickAdd: 'سجّل مصروف',
+          addShort: 'مصروف',
+          editBudgetBtn: 'تعديل الميزانية',
+
+          /* Optional Buckets */
+          bucketsPromptTitle: 'تحب تقسّم ميزانيتك لجيوب؟',
+          bucketsPromptDesc: 'اختياري: حدد مبلغاً لكل بند مثل الأكل أو المواصلات لمراقبته لوحده.',
+          enableBucketsBtn: '+ إضافة جيب',
+          bucketsTitle: 'الجيوب الذكية',
+          addBucket: 'جيب جديد',
+          bucketsExplainOk: function (alloc, total, free, cur) {
+            return 'خصّصت ' + alloc + ' للجيوب من أصل ' + total + ' ' + cur + ' · متاح كرصيد حر: ' + free + ' ' + cur;
+          },
+          bucketsExplainOver: function (alloc, total, over, cur) {
+            return 'مجموع الجيوب (' + alloc + ' ' + cur + ') أكبر من ميزانيتك (' + total + ' ' + cur + ') بـ ' + over + ' ' + cur;
+          },
+          bucketLeftLine: function (rem, cur) { return 'باقي فيه: ' + rem + ' ' + cur; },
+          bucketSubLine: function (spent, alloc, cur) { return 'صرفت ' + spent + ' من ' + alloc + ' ' + cur; },
+          generalBucketName: 'مصروف عام',
+          edit: 'تعديل',
+          del: 'حذف',
+          confirmDel: 'تأكيد؟',
+
+          /* Expense Feed */
+          historyTitle: 'آخر المصروفات',
+          historyCount: function (n) { return n === 0 ? 'لا توجد مصروفات مسجلة' : (n + ' عملية مسجلة'); },
+          filterNotice: function (name, rem, cur) {
+            return 'عرض مصروفات: ' + name + ' · باقي فيه ' + rem + ' ' + cur;
+          },
+          showAll: 'عرض الكل',
+          searchPlaceholder: 'ابحث في المصروفات...',
+          emptyTitle: 'لسه ما سجلتش أي مصروف',
+          emptyDesc: 'كل ما تصرف مبلغ صغير اضغط على زر الإضافة لتشوف المتبقي معاك لحظة بلحظة.',
+          emptyFilterTitle: 'لا توجد نتائج مطابقة',
+          emptyFilterDesc: 'جرّب مسح كلمة البحث أو العودة لعرض كل المصروفات.',
+          logFirst: 'سجّل أول مصروف',
+
+          /* Modals & Inputs */
+          amountLabel: '1. المبلغ (أرقام فقط)',
+          bucketSelectLabel: 'اختر الجيب (اختياري)',
+          noteLabel: '2. اشتريت إيه؟ (اختياري)',
+          notePlaceholder: 'مثال: قهوة، مواصلات، غداء...',
+          saveExpense: 'حفظ المصروف',
+          updateExpense: 'تحديث المصروف',
+          modalAddTitle: 'تسجيل مصروف سريع',
+          modalEditTitle: 'تعديل مصروف',
+          cancel: 'إلغاء',
+          save: 'حفظ',
+
+          budgetModalTitle: 'تعديل الميزانية والدورة',
+          budgetTotalLabel: 'المبلغ الكلي للفترة',
+          budgetPeriodLabel: 'نوع الدورة',
+          optMonthly: 'شهري (30 يوم)',
+          optWeekly: 'أسبوعي (7 أيام)',
+          budgetCurrencyLabel: 'العملة',
+          budgetStartLabel: 'تاريخ بداية الدورة',
+          newCycle: 'بدء دورة جديدة (تصفير المصروفات)',
+          newCycleConfirm: 'تأكيد بدء دورة جديدة؟',
+
+          bucketModalAdd: 'إضافة جيب جديد',
+          bucketModalEdit: 'تعديل الجيب',
+          bucketEmojiLabel: 'أيقونة الجيب (إيموجي)',
+          bucketNameLabel: 'اسم الجيب',
+          bucketNamePlaceholder: 'مثال: الأكل، المواصلات، الدراسة',
+          bucketAllocLabel: 'المبلغ المخصص لهذا الجيب',
+
+          /* Drawer */
+          themesLabel: 'مظهر التطبيق',
+          langLabel: 'اللغة',
+          toolsLabel: 'الإعدادات والبيانات',
+          openWizard: 'إعادة مرشد البداية',
+          installPwa: 'تثبيت التطبيق أوفلاين',
+          shareApp: 'مشاركة التطبيق',
+          exportJson: 'تصدير نسخة احتياطية',
+          importJson: 'استيراد نسخة احتياطية',
+          clearAll: 'مسح جميع البيانات',
+          clearAllConfirm: 'اضغط مجدداً لتأكيد المسح النهائي',
+          privacyNote: 'بياناتك على موبايلك وبس — لا نطلع على أرقامك ولا نرسلها لأي سيرفر.',
+          privacyFooter: 'تخزين محلي 100% دون إنترنت',
+
+          installTitle: 'تثبيت وتشغيل أوفلاين',
+          installDesc: 'يعمل التطبيق بالكامل دون إنترنت. يمكنك تثبيته على الشاشة الرئيسية أو حفظه كملف مستقل:',
+          installSteps: [
+            'على أندرويد (Chrome): افتح قائمة المتصفح (⋮) واختر "الإضافة إلى الشاشة الرئيسية".',
+            'على آيفون (Safari): اضغط زر المشاركة (⬆️) واختر "إضافة إلى الصفحة الرئيسية".',
+            'أو نزّل ملف التطبيق المستقل بالأسفل لفتحه في أي وقت بدون إنترنت.'
+          ],
+          downloadHtml: 'تنزيل ملف أوفلاين (.html)',
+          done: 'تم',
+          undo: 'تراجع',
+
+          /* Toasts */
+          softGreeting: 'أهلاً بكِ! يومكِ هادئ وميزانيتكِ في أمان 🎀',
+          toastInvalidAmount: 'اكتب مبلغاً صحيحاً أكبر من الصفر',
+          toastInvalidBucket: 'اكتب اسم الجيب ومبلغاً صحيحاً',
+          toastSaved: 'تم تسجيل المصروف',
+          toastUpdated: 'تم تحديث المصروف',
+          toastDeleted: 'تم حذف المصروف',
+          toastRestored: 'تم التراجع واستعادة المصروف',
+          toastBucketSaved: 'تم حفظ الجيب',
+          toastBucketDeleted: 'تم حذف الجيب',
+          toastBudgetSaved: 'تم تحديث الميزانية',
+          toastNewCycle: 'بدأت دورة جديدة مع الاحتفاظ ببياناتك',
+          toastExported: 'تم تصدير النسخة الاحتياطية بنجاح',
+          toastImported: 'تم استيراد البيانات بنجاح',
+          toastImportError: 'ملف النسخة الاحتياطية غير صالح',
+          toastCleared: 'تم مسح البيانات المحلية',
+          toastCopied: 'تم نسخ رابط التطبيق',
+          toastHtmlDownloaded: 'تم تنزيل ملف التطبيق المستقل'
+        },
+        en: {
+          appName: 'Maaya Kam',
+          drawerSlogan: 'Daily check: How much left...?',
+          devRole: 'Minimalist Developer',
+
+          step1Label: 'Step 1 of 2',
+          step2Label: 'Step 2 of 2',
+          onboardTitle: 'How much do you have right now?',
+          onboardDesc: 'Enter your weekly allowance or monthly salary so we can track what is safely left.',
+          onboardAmountLabel: 'Total Cycle Amount',
+          onboardPeriodLabel: 'Cycle',
+          onboardCurrencyLabel: 'Currency',
+          onboardNext: 'Next',
+          onboardImport: 'Or restore a backup (.json)',
+          onboard2Title: 'Split into buckets or start right away?',
+          onboard2Desc: 'Spend directly from one simple total, or split into buckets (food, commute, bills) to track each area separately.',
+          onboardStartSimple: 'Start Tracking Now',
+          onboardStartBuckets: 'Split into Starter Buckets',
+          onboardBack: 'Change Amount',
+
+          heroKicker: 'How much is left right now?',
+          heroExplain: function (totalStr, cur, periodLabel) {
+            return 'Remaining out of ' + totalStr + ' ' + cur + ' (' + periodLabel + ')';
+          },
+          periodMonthly: 'Monthly cycle',
+          periodWeekly: 'Weekly cycle',
+          daysLeft: function (n) { return n + ' days'; },
+          spentLabel: 'Spent',
+          dailyLabel: 'Safe / day',
+          daysLabel: 'Cycle left',
+          safeStatus: 'On track',
+          warnStatus: 'Near limit',
+          overStatus: 'Over budget',
+          quickAdd: 'Log Expense',
+          addShort: 'Add',
+          editBudgetBtn: 'Edit Budget',
+
+          bucketsPromptTitle: 'Want to split into buckets?',
+          bucketsPromptDesc: 'Optional: set a cap for categories like Food or Commute to watch each one.',
+          enableBucketsBtn: '+ Add Bucket',
+          bucketsTitle: 'Smart Buckets',
+          addBucket: 'New Bucket',
+          bucketsExplainOk: function (alloc, total, free, cur) {
+            return 'Assigned ' + alloc + ' to buckets out of ' + total + ' ' + cur + ' · Unallocated buffer: ' + free + ' ' + cur;
+          },
+          bucketsExplainOver: function (alloc, total, over, cur) {
+            return 'Buckets total (' + alloc + ' ' + cur + ') exceeds your budget (' + total + ' ' + cur + ') by ' + over + ' ' + cur;
+          },
+          bucketLeftLine: function (rem, cur) { return 'Left: ' + rem + ' ' + cur; },
+          bucketSubLine: function (spent, alloc, cur) { return 'Spent ' + spent + ' of ' + alloc + ' ' + cur; },
+          generalBucketName: 'General',
+          edit: 'Edit',
+          del: 'Delete',
+          confirmDel: 'Confirm?',
+
+          historyTitle: 'Recent Expenses',
+          historyCount: function (n) { return n === 0 ? 'No expenses logged yet' : (n + ' entries'); },
+          filterNotice: function (name, rem, cur) {
+            return 'Showing: ' + name + ' · Left: ' + rem + ' ' + cur;
+          },
+          showAll: 'Show All',
+          searchPlaceholder: 'Search expenses...',
+          emptyTitle: 'No expenses logged yet',
+          emptyDesc: 'Tap Add whenever you spend so you always know how much is safely left.',
+          emptyFilterTitle: 'No matching entries',
+          emptyFilterDesc: 'Try clearing the search query or viewing all expenses.',
+          logFirst: 'Log First Expense',
+
+          amountLabel: '1. Amount (numbers only)',
+          bucketSelectLabel: 'Bucket (optional)',
+          noteLabel: '2. What did you spend on? (optional)',
+          notePlaceholder: 'e.g. Coffee, commute, lunch...',
+          saveExpense: 'Save Expense',
+          updateExpense: 'Update Expense',
+          modalAddTitle: 'Quick Add Expense',
+          modalEditTitle: 'Edit Expense',
+          cancel: 'Cancel',
+          save: 'Save',
+
+          budgetModalTitle: 'Edit Budget & Cycle',
+          budgetTotalLabel: 'Total Cycle Budget',
+          budgetPeriodLabel: 'Cycle Period',
+          optMonthly: 'Monthly (30 days)',
+          optWeekly: 'Weekly (7 days)',
+          budgetCurrencyLabel: 'Currency',
+          budgetStartLabel: 'Cycle Start Date',
+          newCycle: 'Start New Cycle (reset expenses)',
+          newCycleConfirm: 'Confirm new cycle?',
+
+          bucketModalAdd: 'New Smart Bucket',
+          bucketModalEdit: 'Edit Bucket',
+          bucketEmojiLabel: 'Bucket Icon (Emoji)',
+          bucketNameLabel: 'Bucket Name',
+          bucketNamePlaceholder: 'e.g. Food, Commute, Study',
+          bucketAllocLabel: 'Allocated Amount',
+
+          themesLabel: 'Theme',
+          langLabel: 'Language',
+          toolsLabel: 'Settings & Backup',
+          openWizard: 'Re-run Setup Guide',
+          installPwa: 'Install Offline App',
+          shareApp: 'Share App',
+          exportJson: 'Export Backup',
+          importJson: 'Import Backup',
+          clearAll: 'Clear All Data',
+          clearAllConfirm: 'Tap again to confirm erase',
+          privacyNote: 'Your data stays on your device only — we never read or send your numbers to any server.',
+          privacyFooter: '100% Local Offline Storage',
+
+          installTitle: 'Install & Run Offline',
+          installDesc: 'This app works 100% offline. Add it to your home screen or save a standalone copy:',
+          installSteps: [
+            'Android (Chrome): Open browser menu (⋮) and choose "Add to Home screen".',
+            'iPhone (Safari): Tap Share (⬆️) and select "Add to Home Screen".',
+            'Or download the standalone HTML file below to run offline anywhere.'
+          ],
+          downloadHtml: 'Download Offline (.html)',
+          done: 'Done',
+          undo: 'Undo',
+
+          softGreeting: 'Welcome! Wishing you a calm day and a balanced budget 🎀',
+          toastInvalidAmount: 'Enter a valid amount greater than 0',
+          toastInvalidBucket: 'Enter a bucket name and valid amount',
+          toastSaved: 'Expense saved',
+          toastUpdated: 'Expense updated',
+          toastDeleted: 'Expense deleted',
+          toastRestored: 'Entry restored',
+          toastBucketSaved: 'Bucket saved',
+          toastBucketDeleted: 'Bucket deleted',
+          toastBudgetSaved: 'Budget updated',
+          toastNewCycle: 'Started a fresh cycle',
+          toastExported: 'Backup exported successfully',
+          toastImported: 'Data imported successfully',
+          toastImportError: 'Invalid backup file format',
+          toastCleared: 'Local data cleared',
+          toastCopied: 'App link copied',
+          toastHtmlDownloaded: 'Standalone offline file downloaded'
+        }
+      };
+
+      function safeReadStorage(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (raw === null || raw === undefined) return fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      var savedExpenses = safeReadStorage(KEYS.expenses, []);
+      if (!Array.isArray(savedExpenses)) savedExpenses = [];
+
+      var savedBudget = safeReadStorage(KEYS.budget, null);
+      var isConfigured = Boolean(
+        (savedBudget && savedBudget.configured === true) ||
+        savedExpenses.length > 0
+      );
+
+      var savedBuckets = safeReadStorage(KEYS.buckets, []);
+      if (!Array.isArray(savedBuckets) || (!isConfigured && savedExpenses.length === 0)) {
+        savedBuckets = [];
+      }
+
+      var state = {
+        lang: safeReadStorage(KEYS.lang, 'ar') === 'en' ? 'en' : 'ar',
+        theme: (function () {
+          var s = safeReadStorage(KEYS.theme, 'navy');
+          return THEMES[s] ? s : 'navy';
+        })(),
+        budget: {
+          configured: isConfigured,
+          total: (savedBudget && Number(savedBudget.total) > 0 && isConfigured) ? Number(savedBudget.total) : 0,
+          period: (savedBudget && savedBudget.period === 'weekly') ? 'weekly' : 'monthly',
+          startDate: (savedBudget && typeof savedBudget.startDate === 'string' && savedBudget.startDate) ? savedBudget.startDate : todayISO(),
+          currency: (savedBudget && CURRENCIES[savedBudget.currency]) ? savedBudget.currency : 'EGP'
+        },
+        buckets: savedBuckets,
+        expenses: savedExpenses,
+        draftOnboard: {
+          total: (savedBudget && Number(savedBudget.total) > 0) ? Number(savedBudget.total) : 3000,
+          period: (savedBudget && savedBudget.period === 'weekly') ? 'weekly' : 'monthly',
+          currency: (savedBudget && CURRENCIES[savedBudget.currency]) ? savedBudget.currency : 'EGP'
+        },
+        onboardStep: 1,
+        selectedBucketId: 'all',
+        searchQuery: '',
+        editingExpenseId: null,
+        editingBucketId: null,
+        undoSnapshot: null,
+        undoTimer: null,
+        toastTimer: null,
+        deferredPrompt: null,
+        overlayOpen: null
+      };
+
+      function persistData() {
+        safeWriteStorage(KEYS.budget, state.budget);
+        safeWriteStorage(KEYS.buckets, state.buckets);
+        safeWriteStorage(KEYS.expenses, state.expenses);
+      }
+
+      function t() {
+        return DICT[state.lang];
+      }
+
+      function curSymbol(code) {
+        var c = CURRENCIES[code || state.budget.currency] || CURRENCIES.EGP;
+        return state.lang === 'ar' ? c.ar : c.en;
+      }
+
+      function formatNum(n) {
+        var num = Number(n) || 0;
+        var rounded = Math.round(num * 100) / 100;
+        return rounded.toLocaleString('en-US', {
+          maximumFractionDigits: rounded % 1 === 0 ? 0 : 2
+        });
+      }
+
+      function sanitizeNumericInput(str) {
+        if (!str) return '';
+        var arabicNums = '٠١٢٣٤٥٦٧٨٩';
+        var normalized = String(str).replace(/[٠-٩]/g, function (d) {
+          return String(arabicNums.indexOf(d));
+        });
+        normalized = normalized.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+        var parts = normalized.split('.');
+        if (parts.length > 2) {
+          normalized = parts[0] + '.' + parts.slice(1).join('');
+        }
+        return normalized;
+      }
+
+      function parsePositiveAmount(str) {
+        var val = parseFloat(sanitizeNumericInput(str));
+        return isFinite(val) && val > 0 ? Math.round(val * 100) / 100 : NaN;
+      }
+
+      function buildStarterBuckets(total) {
+        var ratios = [
+          { id: 'food', emoji: '🍽️', nameAr: 'الأكل والشرب', nameEn: 'Food & Drinks', pct: 0.40 },
+          { id: 'transport', emoji: '🚌', nameAr: 'المواصلات', nameEn: 'Commute', pct: 0.15 },
+          { id: 'bills', emoji: '🧾', nameAr: 'التزامات', nameEn: 'Bills', pct: 0.25 },
+          { id: 'extras', emoji: '☕', nameAr: 'نثريات', nameEn: 'Extras', pct: 0.10 }
+        ];
+        return ratios.map(function (r) {
+          var amt = Math.round((total * r.pct) / 5) * 5;
+          return {
+            id: r.id,
+            emoji: r.emoji,
+            nameAr: r.nameAr,
+            nameEn: r.nameEn,
+            allocated: amt
+          };
+        });
+      }
+
+      function getBucketDisplayName(b) {
+        if (!b) return t().generalBucketName;
+        if (state.lang === 'ar') return b.nameAr || b.nameEn || t().generalBucketName;
+        return b.nameEn || b.nameAr || t().generalBucketName;
+      }
+
+      function getDaysRemaining() {
+        var totalDays = state.budget.period === 'weekly' ? 7 : 30;
+        var start = new Date(state.budget.startDate + 'T00:00:00');
+        if (isNaN(start.getTime())) return totalDays;
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var elapsed = Math.floor((today - start) / 86400000);
+        if (elapsed < 0) return totalDays;
+        var rem = totalDays - elapsed;
+        return rem < 1 ? 1 : rem;
+      }
+
+      function formatShortTime(ts) {
+        try {
+          var d = new Date(ts);
+          return d.toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {
+            month: 'short',
+            day: 'numeric'
+          }) + ' · ' + d.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      /* Atomic Theme Engine */
+      function applyTheme(themeId, isUserAction) {
+        var target = THEMES[themeId] ? themeId : 'navy';
+        state.theme = target;
+        var root = document.documentElement;
+        root.classList.add('theme-switching');
+        root.dataset.theme = target;
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', THEMES[target].metaColor);
+        document.body.style.backgroundColor = getComputedStyle(root).getPropertyValue('--bg');
+        safeWriteStorage(KEYS.theme, target);
+        window.setTimeout(function () {
+          root.classList.remove('theme-switching');
+        }, 150);
+
+        renderThemeButtons();
+        if (isUserAction && target === 'soft') {
+          showToast(t().softGreeting, false);
+        }
+      }
+
+      /* Language Engine */
+      function applyLang(langCode) {
+        state.lang = langCode === 'en' ? 'en' : 'ar';
+        var root = document.documentElement;
+        root.lang = state.lang;
+        root.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        safeWriteStorage(KEYS.lang, state.lang);
+        renderAll();
+      }
+
+      /* Toast Engine */
+      function showToast(msg, withUndo) {
+        var host = document.getElementById('toastHost');
+        if (!host) return;
+        window.clearTimeout(state.toastTimer);
+        host.innerHTML = '';
+
+        var pill = document.createElement('div');
+        pill.className = 'toast-pill';
+
+        var span = document.createElement('span');
+        span.className = 'user-text';
+        span.textContent = msg;
+        pill.appendChild(span);
+
+        if (withUndo && state.undoSnapshot) {
+          var undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'toast-undo';
+          undoBtn.textContent = t().undo + ' ↩️';
+          undoBtn.addEventListener('click', function () {
+            if (!state.undoSnapshot) return;
+            state.expenses = state.undoSnapshot;
+            state.undoSnapshot = null;
+            safeWriteStorage(KEYS.expenses, state.expenses);
+            window.clearTimeout(state.undoTimer);
+            host.innerHTML = '';
+            renderAll();
+            showToast(t().toastRestored, false);
+          });
+          pill.appendChild(undoBtn);
+        }
+
+        host.appendChild(pill);
+        state.toastTimer = window.setTimeout(function () {
+          host.innerHTML = '';
+        }, withUndo ? 5000 : 3500);
+      }
+
+      /* Safe History & Overlay Management */
+      function pushSafeHistory(tag) {
+        try {
+          if (window.history && typeof window.history.pushState === 'function') {
+            window.history.pushState({ overlay: tag }, '');
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      function closeAllOverlays(fromPopstate) {
+        var wasOpen = state.overlayOpen !== null;
+        state.overlayOpen = null;
+
+        document.getElementById('drawerBackdrop').classList.remove('is-open');
+        document.getElementById('expenseModalBackdrop').classList.remove('is-open');
+        document.getElementById('budgetModalBackdrop').classList.remove('is-open');
+        document.getElementById('bucketModalBackdrop').classList.remove('is-open');
+        document.getElementById('installModalBackdrop').classList.remove('is-open');
+
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        document.getElementById('openDrawerBtn').blur();
+
+        if (wasOpen && !fromPopstate) {
+          try {
+            if (window.history.state && window.history.state.overlay) {
+              window.history.back();
+            }
+          } catch (e) {
+            /* ignore */
+          }
+        }
+      }
+
+      function openOverlay(name) {
+        closeAllOverlays(true);
+        state.overlayOpen = name;
+        pushSafeHistory(name);
+        if (name === 'drawer') {
+          document.getElementById('drawerBackdrop').classList.add('is-open');
+        } else if (name === 'expense') {
+          document.getElementById('expenseModalBackdrop').classList.add('is-open');
+          window.setTimeout(function () {
+            document.getElementById('sheetAmount').focus();
+          }, 50);
+        } else if (name === 'budget') {
+          document.getElementById('budgetModalBackdrop').classList.add('is-open');
+        } else if (name === 'bucket') {
+          document.getElementById('bucketModalBackdrop').classList.add('is-open');
+        } else if (name === 'install') {
+          document.getElementById('installModalBackdrop').classList.add('is-open');
+        }
+      }
+
+      window.addEventListener('popstate', function () {
+        if (state.overlayOpen !== null) {
+          closeAllOverlays(true);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.overlayOpen !== null) {
+          closeAllOverlays(false);
+        }
+      });
+
+      function computeTotals() {
+        var spentByBucket = {};
+        var totalSpent = 0;
+        for (var i = 0; i < state.expenses.length; i++) {
+          var ex = state.expenses[i];
+          var amt = Number(ex.amount) || 0;
+          totalSpent += amt;
+          spentByBucket[ex.bucketId] = (spentByBucket[ex.bucketId] || 0) + amt;
+        }
+        var totalAllocated = 0;
+        for (var j = 0; j < state.buckets.length; j++) {
+          totalAllocated += Number(state.buckets[j].allocated) || 0;
+        }
+        return {
+          totalSpent: totalSpent,
+          spentByBucket: spentByBucket,
+          totalAllocated: totalAllocated
+        };
+      }
+
+      function renderThemeButtons() {
+        var grid = document.getElementById('themeGrid');
+        grid.innerHTML = '';
+        ['navy', 'soft', 'dark', 'snow'].forEach(function (id) {
+          var th = THEMES[id];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-btn' + (state.theme === id ? ' is-active' : '');
+          btn.addEventListener('click', function () {
+            applyTheme(id, true);
+          });
+          var swatch = document.createElement('span');
+          swatch.className = 'theme-swatch';
+          swatch.style.backgroundColor = th.swatch;
+          var lbl = document.createElement('span');
+          lbl.textContent = state.lang === 'ar' ? th.labelAr : th.labelEn;
+          btn.appendChild(swatch);
+          btn.appendChild(lbl);
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderStaticCopy() {
+        var d = t();
+        document.title = d.appName + ' — ' + (state.lang === 'ar' ? 'Maaya Kam' : 'معايا كام؟');
+        document.getElementById('brandTitle').textContent = d.appName;
+        document.getElementById('drawerBrandTitle').textContent = d.appName;
+        document.getElementById('drawerSlogan').textContent = d.drawerSlogan;
+        document.getElementById('devRoleText').textContent = d.devRole;
+
+        document.getElementById('topQuickAddBtn').textContent = '+ ' + d.quickAdd;
+        document.getElementById('heroQuickAddBtn').textContent = '+ ' + d.quickAdd;
+        document.getElementById('heroSetupBtn').textContent = d.editBudgetBtn;
+        document.getElementById('mobileFabLabel').textContent = d.addShort;
+
+        document.getElementById('heroKicker').textContent = d.heroKicker;
+        document.getElementById('statSpentLabel').textContent = d.spentLabel;
+        document.getElementById('statDailyLabel').textContent = d.dailyLabel;
+        document.getElementById('statDaysLabel').textContent = d.daysLabel;
+
+        document.getElementById('bucketsPromptTitle').textContent = d.bucketsPromptTitle;
+        document.getElementById('bucketsPromptDesc').textContent = d.bucketsPromptDesc;
+        document.getElementById('enableBucketsBtn').textContent = d.enableBucketsBtn;
+        document.getElementById('bucketsTitle').textContent = d.bucketsTitle;
+        document.getElementById('addBucketBtn').textContent = '+ ' + d.addBucket;
+
+        document.getElementById('historyTitle').textContent = d.historyTitle;
+        document.getElementById('searchInput').placeholder = d.searchPlaceholder;
+        document.getElementById('clearBucketFilterBtn').textContent = d.showAll;
+        document.getElementById('footerPrivacyShort').textContent = d.privacyFooter;
+
+        /* Drawer */
+        document.getElementById('themesLabel').textContent = d.themesLabel;
+        document.getElementById('langLabel').textContent = d.langLabel;
+        document.getElementById('toolsLabel').textContent = d.toolsLabel;
+        document.getElementById('drawerSetupText').textContent = d.editBudgetBtn;
+        document.getElementById('drawerWizardText').textContent = d.openWizard;
+        document.getElementById('installPwaText').textContent = d.installPwa;
+        document.getElementById('shareAppText').textContent = d.shareApp;
+        document.getElementById('exportJsonText').textContent = d.exportJson;
+        document.getElementById('importJsonText').textContent = d.importJson;
+        document.getElementById('clearAllDataText').textContent = d.clearAll;
+        document.getElementById('clearAllDataBtn').classList.remove('is-confirming');
+        document.getElementById('privacyNoteBox').textContent = d.privacyNote;
+        document.getElementById('langArBtn').classList.toggle('is-active', state.lang === 'ar');
+        document.getElementById('langEnBtn').classList.toggle('is-active', state.lang === 'en');
+
+        /* Onboarding */
+        document.getElementById('onboardStepLabel').textContent = state.onboardStep === 1 ? d.step1Label : d.step2Label;
+        document.getElementById('onboardTitle').textContent = d.onboardTitle;
+        document.getElementById('onboardDesc').textContent = d.onboardDesc;
+        document.getElementById('onboardAmountLabel').textContent = d.onboardAmountLabel;
+        document.getElementById('onboardPeriodLabel').textContent = d.onboardPeriodLabel;
+        document.getElementById('onboardOptMonthly').textContent = d.optMonthly;
+        document.getElementById('onboardOptWeekly').textContent = d.optWeekly;
+        document.getElementById('onboardCurrencyLabel').textContent = d.onboardCurrencyLabel;
+        document.getElementById('onboardNextBtn').textContent = d.onboardNext;
+        document.getElementById('onboardImportBtn').textContent = d.onboardImport;
+        document.getElementById('onboard2Title').textContent = d.onboard2Title;
+        document.getElementById('onboard2Desc').textContent = d.onboard2Desc;
+        document.getElementById('onboardStartSimpleBtn').textContent = d.onboardStartSimple;
+        document.getElementById('onboardStartBucketsBtn').textContent = d.onboardStartBuckets;
+        document.getElementById('onboardBackStep1Btn').textContent = d.onboardBack;
+
+        /* Modals */
+        document.getElementById('sheetAmountLabel').textContent = d.amountLabel;
+        document.getElementById('sheetBucketLabel').textContent = d.bucketSelectLabel;
+        document.getElementById('sheetNoteLabel').textContent = d.noteLabel;
+        document.getElementById('sheetNote').placeholder = d.notePlaceholder;
+        document.getElementById('cancelExpenseModalBtn').textContent = d.cancel;
+
+        document.getElementById('budgetModalTitle').textContent = d.budgetModalTitle;
+        document.getElementById('budgetTotalLabel').textContent = d.budgetTotalLabel;
+        document.getElementById('budgetPeriodLabel').textContent = d.budgetPeriodLabel;
+        document.getElementById('optMonthly').textContent = d.optMonthly;
+        document.getElementById('optWeekly').textContent = d.optWeekly;
+        document.getElementById('budgetCurrencyLabel').textContent = d.budgetCurrencyLabel;
+        document.getElementById('budgetStartLabel').textContent = d.budgetStartLabel;
+        document.getElementById('newCycleBtn').textContent = d.newCycle;
+        document.getElementById('newCycleBtn').classList.remove('is-confirming');
+        document.getElementById('cancelBudgetModalBtn').textContent = d.cancel;
+        document.getElementById('saveBudgetBtn').textContent = d.save;
+
+        document.getElementById('bucketEmojiLabel').textContent = d.bucketEmojiLabel;
+        document.getElementById('bucketNameLabel').textContent = d.bucketNameLabel;
+        document.getElementById('bucketNameInput').placeholder = d.bucketNamePlaceholder;
+        document.getElementById('bucketAllocLabel').textContent = d.bucketAllocLabel;
+        document.getElementById('cancelBucketModalBtn').textContent = d.cancel;
+        document.getElementById('saveBucketBtn').textContent = d.save;
+
+        document.getElementById('installModalTitle').textContent = d.installTitle;
+        document.getElementById('installModalDesc').textContent = d.installDesc;
+        document.getElementById('downloadOfflineHtmlBtn').textContent = d.downloadHtml;
+        document.getElementById('closeInstallDoneBtn').textContent = d.done;
+        var stepsEl = document.getElementById('installStepsList');
+        stepsEl.innerHTML = '';
+        d.installSteps.forEach(function (step) {
+          var li = document.createElement('li');
+          li.textContent = step;
+          stepsEl.appendChild(li);
+        });
+      }
+
+      function renderOnboarding() {
+        var onboardView = document.getElementById('onboardingView');
+        var mainView = document.getElementById('mainWorkspace');
+        var fabWrap = document.getElementById('mobileFabWrap');
+        var topQuickBtn = document.getElementById('topQuickAddBtn');
+
+        if (!state.budget.configured) {
+          onboardView.style.display = 'block';
+          mainView.style.display = 'none';
+          fabWrap.style.display = 'none';
+          topQuickBtn.style.display = 'none';
+
+          var s1 = document.getElementById('onboardStep1Form');
+          var s2 = document.getElementById('onboardStep2Box');
+          if (state.onboardStep === 1) {
+            s1.style.display = 'flex';
+            s2.style.display = 'none';
+            var amtEl = document.getElementById('onboardAmountInput');
+            if (!amtEl.value && state.draftOnboard.total > 0) {
+              amtEl.value = String(state.draftOnboard.total);
+            }
+            document.getElementById('onboardPeriodSelect').value = state.draftOnboard.period;
+            document.getElementById('onboardCurrencySelect').value = state.draftOnboard.currency;
+          } else {
+            s1.style.display = 'none';
+            s2.style.display = 'flex';
+            document.getElementById('onboardSummaryAmt').textContent = formatNum(state.draftOnboard.total) + ' ' + curSymbol(state.draftOnboard.currency);
+            document.getElementById('onboardSummaryPeriod').textContent = state.draftOnboard.period === 'weekly' ? t().periodWeekly : t().periodMonthly;
+          }
+          return false;
+        }
+
+        onboardView.style.display = 'none';
+        mainView.style.display = 'grid';
+        fabWrap.style.display = 'block';
+        topQuickBtn.style.display = '';
+        return true;
+      }
+
+      function renderHero(totals) {
+        var d = t();
+        var cur = curSymbol();
+        var budgetAmount = state.budget.total;
+        var spentAmount = totals.totalSpent;
+        var remaining = budgetAmount - spentAmount;
+        var daysLeft = getDaysRemaining();
+        var dailySafe = remaining > 0 ? (remaining / daysLeft) : 0;
+        var periodLabel = state.budget.period === 'weekly' ? d.periodWeekly : d.periodMonthly;
+
+        document.getElementById('heroExplain').textContent = d.heroExplain(formatNum(budgetAmount), cur, periodLabel);
+
+        var ratio = budgetAmount > 0 ? (spentAmount / budgetAmount) * 100 : (spentAmount > 0 ? 100 : 0);
+        var stateClass = 'is-ok';
+        var statusLabel = d.safeStatus;
+        var statusIcon = '✓';
+
+        if (remaining < 0) {
+          stateClass = 'is-danger';
+          statusLabel = d.overStatus;
+          statusIcon = '⚠';
+        } else if (ratio >= 80) {
+          stateClass = 'is-warn';
+          statusLabel = d.warnStatus;
+          statusIcon = '!';
+        }
+
+        var balEl = document.getElementById('heroBalance');
+        balEl.className = 'hero-amount tabular ' + stateClass;
+        balEl.textContent = formatNum(remaining);
+        document.getElementById('heroCurrency').textContent = cur;
+
+        var statusEl = document.getElementById('heroStatus');
+        statusEl.className = 'status-text ' + stateClass;
+        statusEl.textContent = statusIcon + ' ' + statusLabel;
+
+        var fillEl = document.getElementById('heroProgress');
+        fillEl.className = 'progress-fill ' + stateClass;
+        fillEl.style.width = Math.min(100, Math.max(0, ratio)) + '%';
+
+        document.getElementById('statSpentVal').textContent = formatNum(spentAmount) + ' ' + cur;
+        document.getElementById('statDailyVal').textContent = formatNum(dailySafe) + ' ' + cur;
+        document.getElementById('statDaysVal').textContent = d.daysLeft(daysLeft);
+      }
+
+      function renderBuckets(totals) {
+        var d = t();
+        var cur = curSymbol();
+        var promptEl = document.getElementById('bucketsEmptyPrompt');
+        var activeWrap = document.getElementById('bucketsActiveWrap');
+
+        if (state.buckets.length === 0) {
+          promptEl.style.display = 'flex';
+          activeWrap.style.display = 'none';
+          state.selectedBucketId = 'all';
+          return;
+        }
+
+        promptEl.style.display = 'none';
+        activeWrap.style.display = 'block';
+
+        var diff = state.budget.total - totals.totalAllocated;
+        var subText = diff >= 0
+          ? d.bucketsExplainOk(formatNum(totals.totalAllocated), formatNum(state.budget.total), formatNum(diff), cur)
+          : d.bucketsExplainOver(formatNum(totals.totalAllocated), formatNum(state.budget.total), formatNum(Math.abs(diff)), cur);
+        document.getElementById('bucketsSub').textContent = subText;
+
+        var grid = document.getElementById('bucketsGrid');
+        grid.innerHTML = '';
+
+        state.buckets.forEach(function (bucket) {
+          var spent = totals.spentByBucket[bucket.id] || 0;
+          var alloc = Number(bucket.allocated) || 0;
+          var rem = alloc - spent;
+          var pct = alloc > 0 ? (spent / alloc) * 100 : (spent > 0 ? 100 : 0);
+          var stateClass = rem < 0 ? 'is-danger' : (pct >= 80 ? 'is-warn' : 'is-ok');
+
+          var card = document.createElement('article');
+          card.className = 'bucket-card' + (state.selectedBucketId === bucket.id ? ' is-active' : '');
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', function () {
+            state.selectedBucketId = (state.selectedBucketId === bucket.id) ? 'all' : bucket.id;
+            renderAll();
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              state.selectedBucketId = (state.selectedBucketId === bucket.id) ? 'all' : bucket.id;
+              renderAll();
+            }
+          });
+
+          var head = document.createElement('div');
+          head.className = 'bucket-head';
+
+          var nameWrap = document.createElement('div');
+          nameWrap.className = 'bucket-name-wrap';
+
+          var emoji = document.createElement('span');
+          emoji.className = 'bucket-emoji';
+          emoji.textContent = bucket.emoji || '📦';
+
+          var name = document.createElement('span');
+          name.className = 'bucket-name user-text';
+          name.dir = 'auto';
+          name.textContent = getBucketDisplayName(bucket);
+
+          nameWrap.appendChild(emoji);
+          nameWrap.appendChild(name);
+
+          var ctrls = document.createElement('div');
+          ctrls.className = 'bucket-controls';
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-action';
+          editBtn.textContent = '✏️';
+          editBtn.setAttribute('aria-label', d.edit);
+          editBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openBucketModal(bucket.id);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-action';
+          delBtn.textContent = '🗑️';
+          delBtn.setAttribute('aria-label', d.del);
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (!delBtn.classList.contains('is-confirming')) {
+              delBtn.classList.add('is-confirming');
+              delBtn.textContent = d.confirmDel;
+              window.setTimeout(function () {
+                delBtn.classList.remove('is-confirming');
+                delBtn.textContent = '🗑️';
+              }, 3000);
+              return;
+            }
+            state.buckets = state.buckets.filter(function (item) { return item.id !== bucket.id; });
+            state.expenses.forEach(function (ex) {
+              if (ex.bucketId === bucket.id) ex.bucketId = 'general';
+            });
+            if (state.selectedBucketId === bucket.id) state.selectedBucketId = 'all';
+            persistData();
+            renderAll();
+            showToast(d.toastBucketDeleted, false);
+          });
+
+          ctrls.appendChild(editBtn);
+          ctrls.appendChild(delBtn);
+
+          head.appendChild(nameWrap);
+          head.appendChild(ctrls);
+
+          var remEl = document.createElement('div');
+          remEl.className = 'bucket-rem-line';
+          remEl.style.color = rem < 0 ? 'var(--danger)' : (pct >= 80 ? 'var(--warn)' : 'var(--text)');
+          remEl.textContent = d.bucketLeftLine(formatNum(rem), cur);
+
+          var track = document.createElement('div');
+          track.className = 'progress-track';
+          var fill = document.createElement('div');
+          fill.className = 'progress-fill ' + stateClass;
+          fill.style.width = Math.min(100, Math.max(0, pct)) + '%';
+          track.appendChild(fill);
+
+          var subLine = document.createElement('div');
+          subLine.className = 'bucket-sub-line';
+          subLine.textContent = d.bucketSubLine(formatNum(spent), formatNum(alloc), cur);
+
+          card.appendChild(head);
+          card.appendChild(remEl);
+          card.appendChild(track);
+          card.appendChild(subLine);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderBucketSelect() {
+        var group = document.getElementById('sheetBucketGroup');
+        var sel = document.getElementById('sheetBucket');
+        if (state.buckets.length === 0) {
+          group.style.display = 'none';
+          sel.innerHTML = '';
+          return;
+        }
+        group.style.display = 'flex';
+        sel.innerHTML = '';
+        var genOpt = document.createElement('option');
+        genOpt.value = 'general';
+        genOpt.textContent = '💸 ' + t().generalBucketName;
+        sel.appendChild(genOpt);
+
+        state.buckets.forEach(function (b) {
+          var opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = (b.emoji ? b.emoji + ' ' : '') + getBucketDisplayName(b);
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderExpenses(totals) {
+        var d = t();
+        var cur = curSymbol();
+        var list = document.getElementById('expenseList');
+        var toolbar = document.getElementById('expenseToolbar');
+        var notice = document.getElementById('bucketFilterNotice');
+        list.innerHTML = '';
+
+        /* Progressive disclosure: only show search toolbar when there are expenses */
+        toolbar.style.display = state.expenses.length > 0 ? 'flex' : 'none';
+
+        /* Show clear filter banner only when a bucket filter is active */
+        if (state.selectedBucketId !== 'all') {
+          var activeB = state.buckets.find(function (b) { return b.id === state.selectedBucketId; });
+          if (activeB) {
+            var bRem = (Number(activeB.allocated) || 0) - (totals.spentByBucket[activeB.id] || 0);
+            document.getElementById('bucketFilterNoticeText').textContent = d.filterNotice(
+              (activeB.emoji ? activeB.emoji + ' ' : '') + getBucketDisplayName(activeB),
+              formatNum(bRem),
+              cur
+            );
+            notice.style.display = 'flex';
+          } else {
+            state.selectedBucketId = 'all';
+            notice.style.display = 'none';
+          }
+        } else {
+          notice.style.display = 'none';
+        }
+
+        var q = state.searchQuery.trim().toLowerCase();
+        var filtered = state.expenses.filter(function (ex) {
+          if (state.selectedBucketId !== 'all' && ex.bucketId !== state.selectedBucketId) {
+            return false;
+          }
+          if (!q) return true;
+          var bucket = state.buckets.find(function (b) { return b.id === ex.bucketId; });
+          var bText = bucket ? (getBucketDisplayName(bucket) + ' ' + (bucket.nameAr || '') + ' ' + (bucket.nameEn || '')).toLowerCase() : d.generalBucketName.toLowerCase();
+          var noteText = (ex.note || '').toLowerCase();
+          return noteText.indexOf(q) !== -1 || bText.indexOf(q) !== -1 || String(ex.amount).indexOf(q) !== -1;
+        });
+
+        filtered.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        document.getElementById('historySub').textContent = d.historyCount(filtered.length);
+
+        if (filtered.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          var title = document.createElement('p');
+          title.className = 'empty-title';
+          var desc = document.createElement('p');
+          desc.className = 'empty-desc';
+          var cta = document.createElement('button');
+          cta.type = 'button';
+          cta.className = 'btn-primary';
+
+          if (state.expenses.length === 0) {
+            title.textContent = d.emptyTitle;
+            desc.textContent = d.emptyDesc;
+            cta.textContent = '+ ' + d.logFirst;
+            cta.addEventListener('click', function () {
+              openExpenseModal(null);
+            });
+          } else {
+            title.textContent = d.emptyFilterTitle;
+            desc.textContent = d.emptyFilterDesc;
+            cta.textContent = d.showAll;
+            cta.addEventListener('click', function () {
+              state.selectedBucketId = 'all';
+              state.searchQuery = '';
+              document.getElementById('searchInput').value = '';
+              renderAll();
+            });
+          }
+
+          empty.appendChild(title);
+          empty.appendChild(desc);
+          empty.appendChild(cta);
+          list.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (ex) {
+          var bucket = state.buckets.find(function (b) { return b.id === ex.bucketId; });
+          var bName = bucket ? getBucketDisplayName(bucket) : d.generalBucketName;
+
+          var row = document.createElement('div');
+          row.className = 'expense-row';
+
+          var main = document.createElement('div');
+          main.className = 'expense-main';
+
+          var icon = document.createElement('div');
+          icon.className = 'expense-icon';
+          icon.textContent = bucket && bucket.emoji ? bucket.emoji : '💸';
+
+          var info = document.createElement('div');
+          info.className = 'expense-info';
+
+          var note = document.createElement('div');
+          note.className = 'expense-note user-text';
+          note.dir = 'auto';
+          note.textContent = ex.note && ex.note.trim() ? ex.note.trim() : bName;
+
+          var meta = document.createElement('div');
+          meta.className = 'expense-meta';
+          var mBucket = document.createElement('span');
+          mBucket.className = 'user-text';
+          mBucket.dir = 'auto';
+          mBucket.textContent = bName;
+          var sep = document.createElement('span');
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+          var mTime = document.createElement('span');
+          mTime.textContent = formatShortTime(ex.createdAt);
+
+          meta.appendChild(mBucket);
+          meta.appendChild(sep);
+          meta.appendChild(mTime);
+
+          info.appendChild(note);
+          info.appendChild(meta);
+          main.appendChild(icon);
+          main.appendChild(info);
+
+          var right = document.createElement('div');
+          right.className = 'expense-right';
+
+          var amt = document.createElement('span');
+          amt.className = 'expense-amount tabular';
+          amt.textContent = '-' + formatNum(ex.amount) + ' ' + cur;
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-action';
+          editBtn.textContent = '✏️';
+          editBtn.setAttribute('aria-label', d.edit);
+          editBtn.addEventListener('click', function () {
+            openExpenseModal(ex.id);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-action';
+          delBtn.textContent = '🗑️';
+          delBtn.setAttribute('aria-label', d.del);
+          delBtn.addEventListener('click', function () {
+            if (!delBtn.classList.contains('is-confirming')) {
+              delBtn.classList.add('is-confirming');
+              delBtn.textContent = d.confirmDel;
+              window.setTimeout(function () {
+                delBtn.classList.remove('is-confirming');
+                delBtn.textContent = '🗑️';
+              }, 3000);
+              return;
+            }
+            state.undoSnapshot = state.expenses.slice();
+            window.clearTimeout(state.undoTimer);
+            state.undoTimer = window.setTimeout(function () {
+              state.undoSnapshot = null;
+            }, 5200);
+
+            state.expenses = state.expenses.filter(function (item) { return item.id !== ex.id; });
+            persistData();
+            renderAll();
+            showToast(d.toastDeleted, true);
+          });
+
+          right.appendChild(amt);
+          right.appendChild(editBtn);
+          right.appendChild(delBtn);
+
+          row.appendChild(main);
+          row.appendChild(right);
+          list.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        renderStaticCopy();
+        renderThemeButtons();
+        var showMain = renderOnboarding();
+        if (!showMain) return;
+        var totals = computeTotals();
+        renderHero(totals);
+        renderBuckets(totals);
+        renderBucketSelect();
+        renderExpenses(totals);
+      }
+
+      /* Modals & Flows */
+      function openExpenseModal(expenseId) {
+        var d = t();
+        state.editingExpenseId = expenseId || null;
+        renderBucketSelect();
+        var amtInput = document.getElementById('sheetAmount');
+        var bucketSel = document.getElementById('sheetBucket');
+        var noteInput = document.getElementById('sheetNote');
+
+        if (expenseId) {
+          var existing = state.expenses.find(function (x) { return x.id === expenseId; });
+          if (existing) {
+            document.getElementById('expenseModalTitle').textContent = d.modalEditTitle;
+            document.getElementById('saveExpenseModalBtn').textContent = d.updateExpense;
+            amtInput.value = String(existing.amount);
+            if (state.buckets.length > 0) {
+              bucketSel.value = state.buckets.some(function (b) { return b.id === existing.bucketId; })
+                ? existing.bucketId
+                : 'general';
+            }
+            noteInput.value = existing.note || '';
+          }
+        } else {
+          document.getElementById('expenseModalTitle').textContent = d.modalAddTitle;
+          document.getElementById('saveExpenseModalBtn').textContent = d.saveExpense;
+          amtInput.value = '';
+          noteInput.value = '';
+          if (state.buckets.length > 0) {
+            bucketSel.value = state.selectedBucketId !== 'all' ? state.selectedBucketId : 'general';
+          }
+        }
+        openOverlay('expense');
+      }
+
+      function openBudgetModal() {
+        document.getElementById('budgetTotalInput').value = String(state.budget.total);
+        document.getElementById('budgetPeriodSelect').value = state.budget.period;
+        document.getElementById('budgetCurrencySelect').value = state.budget.currency;
+        document.getElementById('budgetStartInput').value = state.budget.startDate;
+        document.getElementById('newCycleBtn').classList.remove('is-confirming');
+        document.getElementById('newCycleBtn').textContent = t().newCycle;
+        openOverlay('budget');
+      }
+
+      function openBucketModal(bucketId) {
+        var d = t();
+        state.editingBucketId = bucketId || null;
+        var emojiEl = document.getElementById('bucketEmojiInput');
+        var nameEl = document.getElementById('bucketNameInput');
+        var allocEl = document.getElementById('bucketAllocInput');
+
+        if (bucketId) {
+          var b = state.buckets.find(function (x) { return x.id === bucketId; });
+          if (b) {
+            document.getElementById('bucketModalTitle').textContent = d.bucketModalEdit;
+            emojiEl.value = b.emoji || '📦';
+            nameEl.value = getBucketDisplayName(b);
+            allocEl.value = String(b.allocated);
+          }
+        } else {
+          document.getElementById('bucketModalTitle').textContent = d.bucketModalAdd;
+          emojiEl.value = '🍽️';
+          nameEl.value = '';
+          allocEl.value = '';
+        }
+        openOverlay('bucket');
+      }
+
+      /* JSON Data-Only Export & Import */
+      function exportBackupJson() {
+        var payload = {
+          app: 'Maaya Kam',
+          version: APP_VERSION,
+          exportedAt: new Date().toISOString(),
+          budget: state.budget,
+          buckets: state.buckets,
+          expenses: state.expenses
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'maaya-kam-backup-' + todayISO() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t().toastExported, false);
+      }
+
+      function importBackupJson(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(String(reader.result || ''));
+            if (!data || typeof data !== 'object') throw new Error('invalid');
+
+            var incomingExpenses = Array.isArray(data.expenses)
+              ? data.expenses
+              : (Array.isArray(data.records) ? data.records : null);
+            var incomingBuckets = Array.isArray(data.buckets) ? data.buckets : null;
+
+            if (!incomingExpenses && !incomingBuckets && !data.budget) {
+              throw new Error('empty');
+            }
+
+            if (data.budget && typeof data.budget === 'object') {
+              state.budget = {
+                configured: true,
+                total: Number(data.budget.total) >= 0 ? Number(data.budget.total) : state.budget.total,
+                period: data.budget.period === 'weekly' ? 'weekly' : 'monthly',
+                startDate: typeof data.budget.startDate === 'string' && data.budget.startDate ? data.budget.startDate : todayISO(),
+                currency: CURRENCIES[data.budget.currency] ? data.budget.currency : state.budget.currency
+              };
+            } else {
+              state.budget.configured = true;
+            }
+
+            if (incomingBuckets) {
+              state.buckets = incomingBuckets.map(function (b, idx) {
+                return {
+                  id: String(b.id || ('b_' + idx)),
+                  emoji: String(b.emoji || '📦'),
+                  nameAr: String(b.nameAr || b.name || b.nameEn || 'بند'),
+                  nameEn: String(b.nameEn || b.name || b.nameAr || 'Bucket'),
+                  allocated: Number(b.allocated) >= 0 ? Number(b.allocated) : 0
+                };
+              });
+            }
+
+            if (incomingExpenses) {
+              state.expenses = incomingExpenses
+                .filter(function (ex) { return ex && Number(ex.amount) > 0; })
+                .map(function (ex, idx) {
+                  return {
+                    id: String(ex.id || ('ex_imp_' + idx + '_' + Date.now())),
+                    amount: Number(ex.amount),
+                    bucketId: String(ex.bucketId || 'general'),
+                    note: String(ex.note || ''),
+                    createdAt: Number(ex.createdAt) || Date.now()
+                  };
+                });
+            }
+
+            state.selectedBucketId = 'all';
+            persistData();
+            closeAllOverlays(false);
+            renderAll();
+            showToast(t().toastImported, false);
+          } catch (err) {
+            showToast(t().toastImportError, false);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* Context-Aware Standalone HTML Download & Share */
+      function downloadStandaloneHtml() {
+        var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'maaya-kam-' + APP_VERSION + '.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t().toastHtmlDownloaded, false);
+      }
+
+      async function handleShareApp() {
+        var d = t();
+        var isLocal = window.location.protocol === 'file:' || window.location.protocol === 'content:';
+        var shareTitle = d.appName + ' (' + APP_VERSION + ')';
+        var shareText = state.lang === 'ar'
+          ? 'تطبيق معايا كام؟ لحساب المتبقي من مصروفك وراتبك بسهولة دون إنترنت'
+          : 'Maaya Kam — Simple offline budget & daily expense tracker';
+
+        if (!isLocal && window.self === window.top) {
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: shareTitle, text: shareText, url: window.location.href });
+              return;
+            }
+          } catch (e) { /* fallback */ }
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(window.location.href);
+              showToast(d.toastCopied, false);
+              return;
+            }
+          } catch (e) { /* fallback */ }
+        }
+
+        try {
+          var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+          var file = new File([html], 'maaya-kam-' + APP_VERSION + '.html', { type: 'text/html' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: shareTitle, text: shareText, files: [file] });
+            return;
+          }
+        } catch (e) { /* fallback */ }
+        downloadStandaloneHtml();
+      }
+
+      /* Quick Chips Setup */
+      (function renderQuickChips() {
+        var wrap = document.getElementById('sheetQuickChips');
+        wrap.innerHTML = '';
+        [10, 25, 50, 100].forEach(function (val) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn tabular';
+          btn.textContent = '+' + val;
+          btn.addEventListener('click', function () {
+            var input = document.getElementById('sheetAmount');
+            var current = parseFloat(sanitizeNumericInput(input.value)) || 0;
+            input.value = String(current + val);
+            input.focus();
+          });
+          wrap.appendChild(btn);
+        });
+      })();
+
+      /* Event Wiring */
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        state.deferredPrompt = e;
+      });
+
+      document.getElementById('onboardAmountInput').addEventListener('input', function () {
+        this.value = sanitizeNumericInput(this.value);
+      });
+      document.getElementById('sheetAmount').addEventListener('input', function () {
+        this.value = sanitizeNumericInput(this.value);
+      });
+      document.getElementById('budgetTotalInput').addEventListener('input', function () {
+        this.value = sanitizeNumericInput(this.value);
+      });
+      document.getElementById('bucketAllocInput').addEventListener('input', function () {
+        this.value = sanitizeNumericInput(this.value);
+      });
+
+      document.getElementById('onboardStep1Form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var amt = parsePositiveAmount(document.getElementById('onboardAmountInput').value);
+        if (isNaN(amt)) {
+          showToast(t().toastInvalidAmount, false);
+          return;
+        }
+        state.draftOnboard.total = amt;
+        state.draftOnboard.period = document.getElementById('onboardPeriodSelect').value === 'weekly' ? 'weekly' : 'monthly';
+        state.draftOnboard.currency = document.getElementById('onboardCurrencySelect').value;
+        state.onboardStep = 2;
+        renderAll();
+      });
+
+      document.getElementById('onboardImportBtn').addEventListener('click', function () {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('onboardBackStep1Btn').addEventListener('click', function () {
+        state.onboardStep = 1;
+        renderAll();
+      });
+
+      document.getElementById('onboardStartSimpleBtn').addEventListener('click', function () {
+        state.budget = {
+          configured: true,
+          total: state.draftOnboard.total,
+          period: state.draftOnboard.period,
+          startDate: todayISO(),
+          currency: state.draftOnboard.currency
+        };
+        if (!Array.isArray(state.buckets)) state.buckets = [];
+        persistData();
+        renderAll();
+      });
+
+      document.getElementById('onboardStartBucketsBtn').addEventListener('click', function () {
+        state.budget = {
+          configured: true,
+          total: state.draftOnboard.total,
+          period: state.draftOnboard.period,
+          startDate: todayISO(),
+          currency: state.draftOnboard.currency
+        };
+        state.buckets = buildStarterBuckets(state.draftOnboard.total);
+        persistData();
+        renderAll();
+      });
+
+      document.getElementById('openDrawerBtn').addEventListener('click', function () { openOverlay('drawer'); });
+      document.getElementById('closeDrawerBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('drawerBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAllOverlays(false);
+      });
+      document.getElementById('drawerPanel').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('topQuickAddBtn').addEventListener('click', function () { openExpenseModal(null); });
+      document.getElementById('heroQuickAddBtn').addEventListener('click', function () { openExpenseModal(null); });
+      document.getElementById('mobileFabBtn').addEventListener('click', function () { openExpenseModal(null); });
+
+      document.getElementById('heroSetupBtn').addEventListener('click', openBudgetModal);
+      document.getElementById('drawerSetupBtn').addEventListener('click', openBudgetModal);
+      document.getElementById('drawerWizardBtn').addEventListener('click', function () {
+        state.draftOnboard.total = state.budget.total > 0 ? state.budget.total : 3000;
+        state.draftOnboard.period = state.budget.period;
+        state.draftOnboard.currency = state.budget.currency;
+        state.budget.configured = false;
+        state.onboardStep = 1;
+        document.getElementById('onboardAmountInput').value = String(state.draftOnboard.total);
+        closeAllOverlays(false);
+        renderAll();
+      });
+
+      document.getElementById('enableBucketsBtn').addEventListener('click', function () { openBucketModal(null); });
+      document.getElementById('addBucketBtn').addEventListener('click', function () { openBucketModal(null); });
+
+      document.getElementById('clearBucketFilterBtn').addEventListener('click', function () {
+        state.selectedBucketId = 'all';
+        renderAll();
+      });
+
+      /* Expense Modal */
+      document.getElementById('closeExpenseModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('cancelExpenseModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('expenseModalBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAllOverlays(false);
+      });
+      document.getElementById('expenseModalCard').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('sheetExpenseForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = t();
+        var amt = parsePositiveAmount(document.getElementById('sheetAmount').value);
+        if (isNaN(amt)) {
+          showToast(d.toastInvalidAmount, false);
+          return;
+        }
+        var bId = state.buckets.length > 0 ? (document.getElementById('sheetBucket').value || 'general') : 'general';
+        var note = document.getElementById('sheetNote').value.trim();
+
+        if (state.editingExpenseId) {
+          state.expenses = state.expenses.map(function (ex) {
+            if (ex.id !== state.editingExpenseId) return ex;
+            return { id: ex.id, amount: amt, bucketId: bId, note: note, createdAt: ex.createdAt };
+          });
+          state.editingExpenseId = null;
+          persistData();
+          closeAllOverlays(false);
+          renderAll();
+          showToast(d.toastUpdated, false);
+          return;
+        }
+
+        state.expenses.unshift({
+          id: 'ex_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          amount: amt,
+          bucketId: bId,
+          note: note,
+          createdAt: Date.now()
+        });
+        persistData();
+        closeAllOverlays(false);
+        renderAll();
+        showToast(d.toastSaved, false);
+      });
+
+      /* Budget Modal */
+      document.getElementById('closeBudgetModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('cancelBudgetModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('budgetModalBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAllOverlays(false);
+      });
+      document.getElementById('budgetModalCard').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('budgetForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var total = parsePositiveAmount(document.getElementById('budgetTotalInput').value);
+        if (isNaN(total)) {
+          showToast(t().toastInvalidAmount, false);
+          return;
+        }
+        state.budget.configured = true;
+        state.budget.total = total;
+        state.budget.period = document.getElementById('budgetPeriodSelect').value === 'weekly' ? 'weekly' : 'monthly';
+        state.budget.currency = document.getElementById('budgetCurrencySelect').value;
+        state.budget.startDate = document.getElementById('budgetStartInput').value || todayISO();
+        persistData();
+        closeAllOverlays(false);
+        renderAll();
+        showToast(t().toastBudgetSaved, false);
+      });
+
+      document.getElementById('newCycleBtn').addEventListener('click', function () {
+        var btn = this;
+        var d = t();
+        if (!btn.classList.contains('is-confirming')) {
+          btn.classList.add('is-confirming');
+          btn.textContent = d.newCycleConfirm;
+          return;
+        }
+        state.expenses = [];
+        state.budget.startDate = todayISO();
+        persistData();
+        closeAllOverlays(false);
+        renderAll();
+        showToast(d.toastNewCycle, false);
+      });
+
+      /* Bucket Modal */
+      document.getElementById('closeBucketModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('cancelBucketModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('bucketModalBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAllOverlays(false);
+      });
+      document.getElementById('bucketModalCard').addEventListener('click', function (e) { e.stopPropagation(); });
+
+      document.getElementById('bucketForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = t();
+        var emoji = document.getElementById('bucketEmojiInput').value.trim() || '📦';
+        var name = document.getElementById('bucketNameInput').value.trim();
+        var alloc = parsePositiveAmount(document.getElementById('bucketAllocInput').value);
+
+        if (!name || isNaN(alloc)) {
+          showToast(d.toastInvalidBucket, false);
+          return;
+        }
+
+        if (state.editingBucketId) {
+          state.buckets = state.buckets.map(function (b) {
+            if (b.id !== state.editingBucketId) return b;
+            return {
+              id: b.id,
+              emoji: emoji,
+              nameAr: state.lang === 'ar' ? name : (b.nameAr || name),
+              nameEn: state.lang === 'en' ? name : (b.nameEn || name),
+              allocated: alloc
+            };
+          });
+          state.editingBucketId = null;
+        } else {
+          state.buckets.push({
+            id: 'b_' + Date.now(),
+            emoji: emoji,
+            nameAr: name,
+            nameEn: name,
+            allocated: alloc
+          });
+        }
+
+        persistData();
+        closeAllOverlays(false);
+        renderAll();
+        showToast(d.toastBucketSaved, false);
+      });
+
+      /* Install Modal */
+      document.getElementById('installPwaBtn').addEventListener('click', async function () {
+        if (state.deferredPrompt) {
+          try {
+            state.deferredPrompt.prompt();
+            await state.deferredPrompt.userChoice;
+            state.deferredPrompt = null;
+            return;
+          } catch (e) { /* fallback */ }
+        }
+        openOverlay('install');
+      });
+      document.getElementById('closeInstallModalBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('closeInstallDoneBtn').addEventListener('click', function () { closeAllOverlays(false); });
+      document.getElementById('installModalBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAllOverlays(false);
+      });
+      document.getElementById('installModalCard').addEventListener('click', function (e) { e.stopPropagation(); });
+      document.getElementById('downloadOfflineHtmlBtn').addEventListener('click', downloadStandaloneHtml);
+
+      /* Language, Share, JSON, Clear */
+      document.getElementById('langArBtn').addEventListener('click', function () { applyLang('ar'); });
+      document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en'); });
+      document.getElementById('shareAppBtn').addEventListener('click', handleShareApp);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
+      document.getElementById('importJsonBtn').addEventListener('click', function () {
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+          importBackupJson(this.files[0]);
+          this.value = '';
+        }
+      });
+
+      document.getElementById('clearAllDataBtn').addEventListener('click', function () {
+        var btn = this;
+        var d = t();
+        if (!btn.classList.contains('is-confirming')) {
+          btn.classList.add('is-confirming');
+          document.getElementById('clearAllDataText').textContent = d.clearAllConfirm;
+          window.setTimeout(function () {
+            btn.classList.remove('is-confirming');
+            document.getElementById('clearAllDataText').textContent = t().clearAll;
+          }, 3500);
+          return;
+        }
+        state.budget = { configured: false, total: 0, period: 'monthly', startDate: todayISO(), currency: state.budget.currency };
+        state.draftOnboard = { total: 3000, period: 'monthly', currency: state.budget.currency };
+        state.onboardStep = 1;
+        state.buckets = [];
+        state.expenses = [];
+        state.selectedBucketId = 'all';
+        document.getElementById('onboardAmountInput').value = '';
+        persistData();
+        closeAllOverlays(false);
+        renderAll();
+        showToast(d.toastCleared, false);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function () {
+        state.searchQuery = this.value;
+        renderExpenses(computeTotals());
+      });
+
+      /* Init */
+      applyTheme(state.theme, false);
+      applyLang(state.lang);
+    })();
+  </script>
+</body>
+</html>

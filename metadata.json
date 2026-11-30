@@ -1,0 +1,6 @@
+{
+  "name": "معايا كام؟ — Maaya Kam",
+  "description": "تطبيق شخصي خفيف لحساب المتبقي من الميزانية والمصروفات اليومية دون إنترنت — MiniDev",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
