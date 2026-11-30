@@ -1,4 +1,4 @@
-<!-- Maaya Kam v1.0.0 -->
+<!-- Maaya Kam v1.1.1 -->
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -16,80 +16,108 @@
     [data-theme="navy"] {
       --bg: #0b1320;
       --surface: #131e30;
-      --surface-subtle: #0f1828;
+      --surface-elevated: #19273e;
+      --surface-subtle: #0e1828;
       --border: #1f304a;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
+      --text-dim: #64748b;
       --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
       --accent-fg: #082f49;
       --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --danger: #f87171;
-      --backdrop: rgba(4, 9, 18, 0.72);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
-      --dev-aura: drop-shadow(0 0 8px rgba(56, 189, 248, 0.42));
+      --accent-soft-border: rgba(56, 189, 248, 0.32);
+      --accent-soft-text: #7dd3fc;
+      --ok: #22c55e;
+      --warn: #d99b26;
+      --danger: #e07a7a;
+      --backdrop: rgba(5, 9, 17, 0.78);
+      --drawer-backdrop: rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 34px -6px rgba(0, 0, 0, 0.65);
+      --dev-aura: drop-shadow(0 0 5px rgba(241, 245, 249, 0.34));
+      --welcome-bg: linear-gradient(155deg, #0b1320 0%, #131e30 58%, #0b1320 100%);
       color-scheme: dark;
     }
 
     [data-theme="soft"] {
-      --bg: #fdf6f8;
+      --bg: #f6eef2;
       --surface: #ffffff;
-      --surface-subtle: #faf0f3;
-      --border: #f0d3dd;
-      --text: #381825;
-      --text-muted: #694151;
-      --accent: #d63d78;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #ffffff;
+      --border: #eed8e3;
+      --text: #2d2329;
+      --text-muted: #685560;
+      --text-dim: #8b7582;
+      --accent: #c85a82;
+      --accent-hover: #b2486f;
       --accent-fg: #ffffff;
-      --accent-soft: rgba(214, 61, 120, 0.11);
-      --ok: #15803d;
-      --warn: #b45309;
-      --danger: #be123c;
-      --backdrop: rgba(56, 24, 37, 0.36);
-      --shadow-sm: 0 1px 3px rgba(105, 65, 81, 0.08);
-      --shadow-lg: 0 16px 36px rgba(105, 65, 81, 0.18);
-      --dev-aura: drop-shadow(0 2px 6px rgba(214, 61, 120, 0.28));
+      --accent-soft: #fceef4;
+      --accent-soft-border: #eed8e3;
+      --accent-soft-text: #9d3b60;
+      --ok: #5a8f72;
+      --warn: #b4690e;
+      --danger: #c25959;
+      --backdrop: rgba(45, 35, 41, 0.46);
+      --drawer-backdrop: rgba(45, 35, 41, 0.32);
+      --shadow-sm: 0 10px 26px -8px rgba(157, 59, 96, 0.11);
+      --shadow-lg: 0 14px 32px -6px rgba(157, 59, 96, 0.15);
+      --dev-aura: drop-shadow(0 2px 5px rgba(157, 59, 96, 0.22));
+      --welcome-bg: linear-gradient(155deg, #f6eef2 0%, #fceef4 58%, #f6eef2 100%);
       color-scheme: light;
     }
 
     [data-theme="dark"] {
       --bg: #000000;
       --surface: #121212;
-      --surface-subtle: #181818;
+      --surface-elevated: #1c1c1c;
+      --surface-subtle: #0a0a0a;
       --border: #262626;
       --text: #f5f5f5;
       --text-muted: #a3a3a3;
+      --text-dim: #737373;
       --accent: #60a5fa;
-      --accent-fg: #081c36;
+      --accent-hover: #3b82f6;
+      --accent-fg: #0a0a0a;
       --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-soft-border: rgba(96, 165, 250, 0.32);
+      --accent-soft-text: #93c5fd;
       --ok: #4ade80;
-      --warn: #fbbf24;
-      --danger: #f87171;
-      --backdrop: rgba(0, 0, 0, 0.78);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
-      --dev-aura: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+      --warn: #d99b26;
+      --danger: #e07a7a;
+      --backdrop: rgba(0, 0, 0, 0.85);
+      --drawer-backdrop: rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 12px 32px -8px rgba(0, 0, 0, 0.85);
+      --shadow-lg: 0 14px 34px -6px rgba(0, 0, 0, 0.9);
+      --dev-aura: drop-shadow(0 0 5px rgba(255, 255, 255, 0.36));
+      --welcome-bg: linear-gradient(155deg, #000000 0%, #121212 58%, #000000 100%);
       color-scheme: dark;
     }
 
     [data-theme="snow"] {
-      --bg: #f8fafc;
+      --bg: #e8eef5;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
+      --surface-elevated: #f1f5f9;
+      --surface-subtle: #f8fafc;
+      --border: #cbd5e1;
       --text: #0f172a;
-      --text-muted: #334155;
+      --text-muted: #475569;
+      --text-dim: #64748b;
       --accent: #0284c7;
+      --accent-hover: #0369a1;
       --accent-fg: #ffffff;
-      --accent-soft: rgba(2, 132, 199, 0.10);
-      --ok: #15803d;
-      --warn: #b45309;
-      --danger: #dc2626;
-      --backdrop: rgba(15, 23, 42, 0.42);
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
-      --dev-aura: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --accent-soft-border: rgba(2, 132, 199, 0.28);
+      --accent-soft-text: #0369a1;
+      --ok: #16a34a;
+      --warn: #b4690e;
+      --danger: #c25959;
+      --backdrop: rgba(15, 23, 42, 0.55);
+      --drawer-backdrop: rgba(15, 23, 42, 0.35);
+      --shadow-sm: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 34px -6px rgba(15, 23, 42, 0.14);
+      --dev-aura: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.18));
+      --welcome-bg: linear-gradient(155deg, #e8eef5 0%, #f1f5f9 58%, #e8eef5 100%);
       color-scheme: light;
     }
 
@@ -329,7 +357,7 @@
     }
 
     .onboarding-card {
-      background-color: var(--surface);
+      background: var(--welcome-bg);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 26px 22px;
@@ -342,7 +370,7 @@
     .step-indicator {
       font-size: 0.8125rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-soft-text);
     }
 
     .onboard-title {
@@ -442,7 +470,7 @@
     .hero-kicker {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-soft-text);
     }
 
     .hero-amount-wrap {
@@ -613,7 +641,7 @@
     }
 
     .bucket-card.is-active {
-      border-color: var(--accent);
+      border-color: var(--accent-soft-border);
       background-color: var(--accent-soft);
     }
 
@@ -715,7 +743,8 @@
       margin-bottom: 12px;
       border-radius: 12px;
       background-color: var(--accent-soft);
-      border: 1px solid var(--border);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-soft-text);
       font-size: 0.85rem;
       font-weight: 600;
       flex-wrap: wrap;
@@ -914,7 +943,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background-color: var(--backdrop);
+      background-color: var(--drawer-backdrop);
       display: none;
     }
 
@@ -1016,13 +1045,14 @@
     }
 
     .theme-btn.is-active {
-      border-color: var(--accent);
+      border-color: var(--accent-soft-border);
       background-color: var(--accent-soft);
+      color: var(--accent-soft-text);
     }
 
     .theme-swatch {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       flex-shrink: 0;
@@ -1182,7 +1212,7 @@
     <div class="topbar-inner">
       <div class="brand-lockup">
         <span class="brand-title" id="brandTitle">معايا كام؟</span>
-        <span class="version-text ltr-inline">v1.0.0</span>
+        <span class="version-text ltr-inline">v1.1.1</span>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn-primary desktop-only" id="topQuickAddBtn" style="display:none;"></button>
@@ -1344,7 +1374,7 @@
     <span aria-hidden="true">·</span>
     <span>MiniDev</span>
     <span class="footer-avatar" aria-hidden="true">🧑🏻‍💻</span>
-    <span class="ltr-inline">v1.0.0</span>
+    <span class="ltr-inline">v1.1.1</span>
   </footer>
 
   <!-- Mobile Thumb-Zone Floating Action Button -->
@@ -1373,7 +1403,7 @@
         <div class="dev-info">
           <div class="dev-name">
             <span>MiniDev</span>
-            <span class="version-text ltr-inline">v1.0.0</span>
+            <span class="version-text ltr-inline">v1.1.1</span>
           </div>
           <span class="dev-sub" id="devRoleText">Minimalist Developer</span>
         </div>
@@ -1563,7 +1593,7 @@
     (function () {
       'use strict';
 
-      var APP_VERSION = 'v1.0.0';
+      var APP_VERSION = 'v1.1.1';
       var KEYS = {
         budget: 'maayakom_budget',
         buckets: 'maayakom_buckets',
@@ -1573,10 +1603,10 @@
       };
 
       var THEMES = {
-        navy: { id: 'navy', metaColor: '#0b1320', swatch: '#0b1320', labelAr: 'كحلي غامق', labelEn: 'Navy Dark' },
-        soft: { id: 'soft', metaColor: '#fdf6f8', swatch: '#d63d78', labelAr: 'ناعم 🎀', labelEn: 'Soft 🎀' },
-        dark: { id: 'dark', metaColor: '#000000', swatch: '#121212', labelAr: 'وضع مظلم', labelEn: 'Pure Dark' },
-        snow: { id: 'snow', metaColor: '#f8fafc', swatch: '#ffffff', labelAr: 'ثلجي', labelEn: 'Snow Light' }
+        navy: { id: 'navy', metaColor: '#0b1320', swatch: '#162238', swatchBorder: '#263a5c', labelAr: 'كحلي غامق', labelEn: 'Navy Dark' },
+        soft: { id: 'soft', metaColor: '#f6eef2', swatch: '#fceef4', swatchBorder: '#eed8e3', labelAr: 'ناعم 🎀', labelEn: 'Soft 🎀' },
+        dark: { id: 'dark', metaColor: '#000000', swatch: '#262930', swatchBorder: '#3a3f4a', labelAr: 'وضع مظلم', labelEn: 'Pure Dark' },
+        snow: { id: 'snow', metaColor: '#e8eef5', swatch: '#e0f2fe', swatchBorder: '#bae6fd', labelAr: 'ثلجي', labelEn: 'Snow Light' }
       };
 
       var CURRENCIES = {
@@ -2210,6 +2240,7 @@
           var swatch = document.createElement('span');
           swatch.className = 'theme-swatch';
           swatch.style.backgroundColor = th.swatch;
+          swatch.style.borderColor = th.swatchBorder;
           var lbl = document.createElement('span');
           lbl.textContent = state.lang === 'ar' ? th.labelAr : th.labelEn;
           btn.appendChild(swatch);
