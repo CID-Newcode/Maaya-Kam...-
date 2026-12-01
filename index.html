@@ -1673,8 +1673,7 @@
       </div>
       <p class="section-sub" id="installModalDesc" style="margin:0;"></p>
       <ol class="steps-list" id="installStepsList"></ol>
-      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
-        <button type="button" class="btn-secondary" id="downloadOfflineHtmlBtn"></button>
+      <div class="modal-footer" style="justify-content:flex-end;flex-wrap:wrap;">
         <button type="button" class="btn-primary" id="closeInstallDoneBtn"></button>
       </div>
     </div>
@@ -1833,8 +1832,7 @@
           installDesc: 'يعمل التطبيق بالكامل دون إنترنت. يمكنك تثبيته على الشاشة الرئيسية أو حفظه كملف مستقل:',
           installSteps: [
             'على أندرويد (Chrome): افتح قائمة المتصفح (⋮) واختر "الإضافة إلى الشاشة الرئيسية".',
-            'على آيفون (Safari): اضغط زر المشاركة (⬆️) واختر "إضافة إلى الصفحة الرئيسية".',
-            'أو نزّل ملف التطبيق المستقل بالأسفل لفتحه في أي وقت بدون إنترنت.'
+            'على آيفون (Safari): اضغط زر المشاركة (⬆️) واختر "إضافة إلى الصفحة الرئيسية".'
           ],
           downloadHtml: 'تنزيل ملف أوفلاين',
           done: 'تم',
@@ -1974,8 +1972,7 @@
           installDesc: 'This app works 100% offline. Add it to your home screen or save a standalone copy:',
           installSteps: [
             'Android (Chrome): Open browser menu (⋮) and choose "Add to Home screen".',
-            'iPhone (Safari): Tap Share (⬆️) and select "Add to Home Screen".',
-            'Or download the standalone HTML file below to run offline anywhere.'
+            'iPhone (Safari): Tap Share (⬆️) and select "Add to Home Screen".'
           ],
           downloadHtml: 'Download Offline',
           done: 'Done',
@@ -2484,13 +2481,6 @@
 
         document.getElementById('installModalTitle').textContent = d.installTitle;
         document.getElementById('installModalDesc').textContent = d.installDesc;
-        var dlHtmlBtn = document.getElementById('downloadOfflineHtmlBtn');
-        dlHtmlBtn.innerHTML = '';
-        dlHtmlBtn.appendChild(document.createTextNode(d.downloadHtml + ' '));
-        var htmlExtSpan = document.createElement('span');
-        htmlExtSpan.className = 'ltr-inline';
-        htmlExtSpan.textContent = '(.html)';
-        dlHtmlBtn.appendChild(htmlExtSpan);
         document.getElementById('closeInstallDoneBtn').textContent = d.done;
         var stepsEl = document.getElementById('installStepsList');
         stepsEl.innerHTML = '';
@@ -3494,7 +3484,6 @@
         if (e.target === this) closeAllOverlays(false);
       });
       document.getElementById('installModalCard').addEventListener('click', function (e) { e.stopPropagation(); });
-      document.getElementById('downloadOfflineHtmlBtn').addEventListener('click', downloadStandaloneHtml);
 
       /* Language, Share, JSON, Clear */
       document.getElementById('langArBtn').addEventListener('click', function () { applyLang('ar'); });
