@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "معايا كام؟ — Maaya Kam",
+  "short_name": "معايا كام؟",
+  "description": "إجابة فورية لسؤال كل يوم: معايا كام؟ إدارة مصروفك وراتبك بمحافظ متعددة وجيوب ذكية دون إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b1320",
+  "background_color": "#0b1320",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192 512x512 1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
